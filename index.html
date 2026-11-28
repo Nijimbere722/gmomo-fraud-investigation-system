@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G-MOMO Fraud Investigation System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F3F5;--sf:#fff;--ink:#1F2933;--mute:#475569;--ac:#1F3A5F;--acbg:#E3EAF3;--bd:#D9DEE4;--rd:#B91C1C;--rdbg:#FFE4E6;--wn:#B45309;--wnbg:#FEF3C7;--ok:#047857;--okbg:#D1FAE5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+header b{font-size:16px}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--mute);padding:6px 10px;border-radius:6px;font:inherit;cursor:pointer}
+nav button.on{background:var(--acbg);color:var(--ac);font-weight:600}
+.logo{display:inline-block;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1F3A5F,#4A6FA5,#9AA5B1)}
+.who{font-size:13px;color:var(--mute)}
+main{max-width:980px;margin:0 auto;padding:16px}
+h2{font-size:20px;margin:0 0 4px}h3{font-size:15px;margin:18px 0 6px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.note{background:var(--wnbg);color:var(--wn);padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+.err{background:var(--rdbg);color:var(--rd);padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+.okm{background:var(--okbg);color:var(--ok);padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mute);font-weight:600;padding:6px;border-bottom:1px solid var(--bd)}
+td{padding:8px 6px;border-bottom:1px solid var(--bd);vertical-align:top}
+.tw{overflow-x:auto}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.High{background:var(--rdbg);color:var(--rd)}.Medium{background:var(--wnbg);color:var(--wn)}.Low{background:var(--okbg);color:var(--ok)}.st{background:var(--acbg);color:var(--ac)}
+button.b{font:inherit;font-size:14px;padding:7px 12px;border-radius:7px;border:1px solid var(--bd);background:var(--sf);color:var(--ink);cursor:pointer}
+button.b:hover{border-color:var(--ac)}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.p:hover{filter:brightness(.88)}
+
+
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:14px;width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.g div span{display:block;font-size:12px;color:var(--mute)}
+ul{margin:4px 0;padding-left:18px}li{margin:2px 0}.m{color:var(--mute);font-size:13px}
+body{background:linear-gradient(180deg,#E5E9EF 0,#F1F3F5 280px)}
+header{box-shadow:0 2px 10px rgba(31,58,95,.08)}
+button.p{background:linear-gradient(135deg,#162B47,#1F3A5F);border-color:#162B47}
+.rolebadge{padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
+.r-inv{background:#1F3A5F}.r-ai{background:#6D28D9}.r-head{background:#B45309}.r-com{background:#9D174D}.r-cus{background:#047857}.r-sec{background:#B91C1C}.r-adm{background:#334155}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.tile{background:var(--sf);border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:16px;padding:12px 14px}
+.tile b{display:block;font-size:26px;line-height:1.1;color:var(--c)}.tile span{font-size:12px;color:var(--mute)}
+.s-New{background:#E3EAF3;color:#1F3A5F}.s-In{background:#EDE9FE;color:#5B21B6}.s-Escalated{background:#FEF3C7;color:#B45309}.s-Decided{background:#D1FAE5;color:#047857}.s-Closed{background:#E2E8F0;color:#334155}
+tr.pH td:first-child{box-shadow:inset 4px 0 0 #B91C1C}tr.pM td:first-child{box-shadow:inset 4px 0 0 #B45309}tr.pL td:first-child{box-shadow:inset 4px 0 0 #047857}
+.auth{position:fixed;inset:0;display:grid;grid-template-columns:1.1fr 1fr;background:#F8FAFC;overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.hero{position:relative;background:linear-gradient(135deg,#1A222C 0%,#1F3A5F 60%,#3F5F8F 100%);color:#fff;display:flex;align-items:center;padding:48px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08);top:-120px;right:-120px}
+.hero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(148,163,184,.2);bottom:-90px;left:-70px}
+.hl{position:relative;z-index:1;max-width:460px}
+.hl h1{font-size:34px;line-height:1.15;margin:18px 0 12px}.hl p{font-size:16px;opacity:.92;margin:0 0 22px}
+.logo.big{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#FCD34D,#FB7185);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.feat{list-style:none;padding:0;margin:0}.feat li{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:15px}.feat i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.side{display:flex;align-items:center;justify-content:center;padding:32px}
+.box{width:100%;max-width:380px;background:#fff;border:1px solid var(--bd);border-radius:20px;padding:28px;box-shadow:0 12px 40px rgba(31,58,95,.14)}
+@media (max-width:760px){.auth{grid-template-columns:1fr}.hero{padding:28px}.hl h1{font-size:26px}}
+body{font-size:16px}h2{font-size:24px}h3{font-size:17px}table{font-size:15px}th{font-size:14px}
+.m,label{font-size:14px}.note,.err,.okm{font-size:14px;padding:10px 14px}.g div span{font-size:13px}
+button.b,input,select,textarea{font-size:15px}nav button{font-size:15px}.who{font-size:14px}
+.pill{font-size:13px}.rolebadge{font-size:13px}.tile b{font-size:30px}.tile span{font-size:13px}.feat li{font-size:16px}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<script>
+var ROLES={inv:'Investigator',ai:'Authorised investigator',head:'Head of Fraud Operations',com:'Compliance officer',cus:'Customer operations',sec:'Information security',adm:'System administrator'};
+var NAV={inv:['alerts','rules'],ai:['alerts','rules'],head:['reports','alerts','rules'],com:['reports','alerts','audit','rules'],cus:['info'],sec:['status','audit','rules'],adm:['users']};
+var NAME={alerts:'Alert queue',rules:'Rules',reports:'Reports',audit:'Audit log',info:'Information requests',users:'Users',status:'System status'};
+var S;
+function fresh(){
+var d=[['AL-0001','Customer','W-4471',2,8000,1,300,'Accra'],['AL-0002','Customer','W-1180',400,40,12,35,'Kumasi'],['AL-0003','Customer','W-2093',120,2500,1,400,'Tamale'],['AL-0004','Customer','W-3305',900,150,1,140,'Accra'],['AL-0005','Agent','A-0912',1500,3000,6,2800,'Kumasi'],['AL-0006','Customer','W-7720',3,6200,1,6000,'Takoradi'],['AL-0007','Customer','W-5518',60,1800,11,200,'Accra'],['AL-0008','Customer','W-6032',5,900,2,100,'Tamale']];
+var u=[['investigator','inv'],['auth.investigator','ai'],['auth.investigator2','ai'],['head.fraudops','head'],['compliance','com'],['custops','cus'],['infosec','sec'],['sysadmin','adm']];
+return{rch:[],sam:[],held:[],failed:[],outage:false,role:null,user:null,view:'alerts',sel:null,err:'',ok:'',log:[],rules:{newDays:7,bigAmt:5000,burst:10,mult:5},
+users:u.map(function(x){return{u:x[0],role:x[1],on:true}}),
+alerts:d.map(function(x){return{id:x[0],type:x[1],w:x[2],age:x[3],amt:x[4],burst:x[5],usual:x[6],region:x[7],status:'New',ev:[],fd:'',rc:'',dg:'',dec:'',dr:'',oc:'',req:'',resp:'',by:'',hist:['Alert received and registered']}})};
+}
+S=fresh();
+var KEY='gmomoFis';
+try{var sv=localStorage.getItem(KEY);if(sv){S=JSON.parse(sv);S.role=null;S.user=null;S.err='';S.ok='';S.held=S.held||[];S.failed=S.failed||[];S.outage=!!S.outage;S.rch=S.rch||[];S.sam=S.sam||[]}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function need(r,what){if(r.indexOf(S.role)<0){lg('Blocked: '+ROLES[S.role]+' tried to '+what);fail('Your role is not allowed to '+what+'.');return false}return true}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(s){return document.querySelector(s)}
+function val(i){var e=$('#'+i);return e?e.value.trim():''}
+function lg(act,ref){S.log.push({t:new Date().toLocaleTimeString(),r:(ROLES[S.role]||'-')+(S.user?' ('+S.user+')':''),a:act,ref:ref||'-'});save()}
+function ev(a){var r=S.rules,p=[];
+if(a.age<r.newDays&&a.amt>=r.bigAmt)p.push(['High','R1','New wallet ('+a.age+' days old) with a large amount (GHS '+a.amt.toLocaleString()+')']);
+if(a.burst>=r.burst)p.push(['High','R2',a.burst+' transactions within 5 minutes']);
+if(a.amt>=r.mult*a.usual)p.push(['Medium','R3','Amount is about '+Math.round(a.amt/a.usual)+' times the usual amount']);
+var top=p.some(function(x){return x[0]=='High'})?'High':p.length?'Medium':'Low';
+if(!p.length)p.push(['Low','R4','No rule matched. Normal pattern for this wallet.']);
+return{top:top,p:p}}
+function pill(p){return '<span class="pill '+p+'">'+p+'</span>'}
+function cur(){return S.alerts.filter(function(a){return a.id==S.sel})[0]}
+function go(v,id){S.view=v;S.sel=id||null;S.err='';S.ok='';render()}
+function fail(m){var vals={};document.querySelectorAll('#app input,#app textarea,#app select').forEach(function(e){if(e.id)vals[e.id]=e.value});S.err=m;S.ok='';render();Object.keys(vals).forEach(function(id){var e=document.getElementById(id);if(e)e.value=vals[id]})}
+function done(m){S.ok=m;S.err='';render()}
+function login(){
+var n=$('#lu').value,p=$('#lp').value,u=S.users.filter(function(x){return x.u==n})[0];if(!n)return fail('Select your role first.');
+if(!u||p!='demo123'){if(u&&u.on){u.f=(u.f||0)+1;if(u.f>=3){u.on=false;lg('Account locked after 3 failed logins ('+n+')');return fail('Account locked after 3 wrong passwords. Ask the system administrator.')}}lg('Failed login attempt for "'+n+'"');return fail('Wrong username or password.')}
+if(!u.on){lg('Blocked login: account switched off ('+n+')');return fail('This account is switched off. Ask the system administrator.')}
+u.f=0;S.user=u.u;S.role=u.role;S.view=NAV[u.role][0];S.sel=null;lg('Logged in');done('')}
+function out(){lg('Logged out');S.role=null;S.user=null;S.err='';S.ok='';render()}
+function reset(){S=fresh();render()}
+function render(){
+var hd=$('#hd'),app=$('#app');
+var h=(S.outage?'<div class="err" role="alert"><b>System outage.</b> Follow the written manual procedure. New alerts are being held and will be processed after recovery.</div>':'')+(S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')+(S.ok?'<div class="okm">'+esc(S.ok)+'</div>':'');
+if(!S.role){hd.innerHTML='';
+app.innerHTML='<div class="auth"><div class="hero"><div class="hl"><span class="logo big"></span><h1>G-MOMO Fraud Investigation System</h1><p>Faster, fairer fraud alert review. Every decision stays with a person.</p><ul class="feat"><li><i style="background:#FCA5A5"></i>Alerts ranked with clear reasons</li><li><i style="background:#FCD34D"></i>Human approval on every action</li><li><i style="background:#6EE7B7"></i>Complete audit trail</li><li><i style="background:#A8C0E0"></i>Access limited by role</li></ul></div></div><div class="side"><div class="box">'+h+'<h2>Sign in</h2><p class="m">Select your role and enter your password.</p><label for="lu">Select your role</label><select id="lu"><option value="">Choose your role</option>'+S.users.map(function(x){return '<option value="'+x.u+'">'+ROLES[x.role]+(x.u=='auth.investigator'?' 1':x.u=='auth.investigator2'?' 2':'')+'</option>'}).join('')+'</select><label for="lp">Password</label><input id="lp" type="password" autocomplete="off" placeholder="Password" onkeydown="if(event.key==\'Enter\')login()"><div class="row"><button class="b p" style="width:100%" onclick="login()">Sign in</button></div><p class="m">Three wrong passwords lock your account.</p></div></div></div>';return}
+if(NAV[S.role].indexOf(S.view)<0)S.view=NAV[S.role][0];
+hd.innerHTML='<span class="logo"></span><b>G-MOMO FIS</b><nav>'+NAV[S.role].map(function(v){return '<button class="'+(S.view==v?'on':'')+'" onclick="go(\''+v+'\')">'+NAME[v]+'</button>'}).join('')+'</nav><span class="rolebadge r-'+S.role+'">'+ROLES[S.role]+'</span><span class="who">'+S.user+'</span><button class="b" onclick="out()">Log out</button><button class="b" onclick="reset()">Reset data</button>';
+var v=S.view;
+app.innerHTML=h+(v=='alerts'?(S.sel=='new'?intake():S.sel?detail():queue()):v=='rules'?rules():v=='reports'?reports():v=='audit'?audit():v=='info'?info():v=='status'?status():users());
+}
+function queue(){
+var o={High:0,Medium:1,Low:2},work=S.role=='inv'||S.role=='ai';
+var L=S.alerts.slice().sort(function(a,b){return o[ev(a).top]-o[ev(b).top]||(a.id<b.id?-1:1)});
+var wait=S.alerts.filter(function(a){return a.status=='Escalated'}).length;
+return '<h2>Alert queue</h2><div class="note">Priority is advice only. It is not proof of fraud. Only authorised investigators decide on any action.</div>'+tiles()+
+(S.role=='ai'?'<p class="m">Cases waiting for a decision: <b>'+wait+'</b></p>':'')+(work?'<div class="row" style="margin:0 0 12px"><button class="b p" onclick="go(\'alerts\',\'new\')">New alert</button></div>':'<p class="m">Your role can view alerts but not change them.</p>')+(work?sampleCard():'')+
+'<div class="card tw"><table><tr><th>Alert</th><th>Who</th><th>Amount</th><th>Priority</th><th>Reason</th><th>Status</th><th></th></tr>'+
+L.map(function(a){var e=ev(a);return '<tr class="p'+e.top.charAt(0)+'"><td>'+a.id+'</td><td>'+a.type+' '+a.w+'</td><td>GHS '+a.amt.toLocaleString()+'</td><td>'+pill(e.top)+'</td><td>'+e.p.map(function(x){return '<div><b>'+x[1]+'</b>: '+esc(x[2])+'</div>'}).join('')+'</td><td><span class="pill s-'+a.status.split(' ')[0]+'">'+a.status+'</span></td><td><button class="b" onclick="go(\'alerts\',\''+a.id+'\')">'+(work?'Open':'View')+'</button></td></tr>'}).join('')+'</table></div>';
+}
+function warns(a){
+if(a.status=='Closed')return '';
+var w=[];
+if(!a.ev.length)w.push('No evidence note has been added yet. Only the transaction details are on file.');
+if(a.req&&!a.resp)w.push('Customer operations has not answered the information request yet.');
+if(a.dg)w.push('The investigator disagreed with the system priority: '+a.dg+'. Check that the evidence supports this.');
+if(a.lim)w.push('Escalated with limited evidence. Reason given: '+a.lim);
+return w.length?'<div class="note" role="status"><b>Evidence check</b><ul>'+w.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'<div class="okm">Evidence check: no gaps found. The priority is still advice, not proof.</div>'}
+function detail(){
+var a=cur(),e=ev(a),work=S.role=='inv'||S.role=='ai',ai=S.role=='ai',op=a.status=='New'||a.status=='In review';
+var s='<button class="b" onclick="go(\'alerts\')">Back to queue</button><h2 style="margin-top:12px">'+a.id+' <span class="pill s-'+a.status.split(' ')[0]+'">'+a.status+'</span></h2>'+warns(a);
+s+='<div class="card"><div class="g"><div><span>Who</span>'+a.type+' '+a.w+'</div><div><span>Amount</span>GHS '+a.amt.toLocaleString()+'</div><div><span>Wallet age</span>'+a.age+' days</div><div><span>Usual amount</span>GHS '+a.usual+'</div><div><span>Transactions in 5 min</span>'+a.burst+'</div><div><span>Region</span>'+a.region+'</div></div></div>';
+s+='<div class="card" style="border-left:5px solid '+({High:'#B91C1C',Medium:'#B45309',Low:'#047857'})[e.top]+'"><b>System suggestion: '+pill(e.top)+'</b><div class="m">Advice only. A priority is a starting point for review, not a finding of fraud.</div><ul>'+e.p.map(function(x){return '<li><b>'+x[1]+'</b>: '+esc(x[2])+'</li>'}).join('')+'</ul>';
+if(a.dg)s+='<div class="m">Investigator disagreement recorded: '+esc(a.dg)+'</div>';
+s+='</div><div class="card" style="border-left:5px solid #4A6FA5"><b>Evidence</b><ul><li>Transaction details <span class="m">(source: transaction system)</span></li>'+a.ev.map(function(x){return '<li>'+esc(x.t)+' <span class="m">(source: '+x.s+')</span></li>'}).join('')+
+(a.req?'<li>Information request: '+esc(a.req)+' <span class="m">('+(a.resp?'answered':'waiting for customer operations')+')</span></li>':'')+(a.resp?'<li>'+esc(a.resp)+' <span class="m">(source: customer operations)</span></li>':'')+'</ul>';
+if(work&&op)s+='<label for="evn">Add an evidence note</label><textarea id="evn" rows="2" placeholder="Example: Wallet opened 2 days ago according to the account record."></textarea><div class="row"><button class="b" onclick="act(\'ev\')">Add evidence note</button></div><label for="rq">Ask customer operations for information</label><textarea id="rq" rows="2" placeholder="Example: Confirm whether the customer reported a lost phone."></textarea><div class="row"><button class="b" onclick="act(\'req\')">Send request</button></div>';
+s+='</div>';
+if(work&&op){
+s+='<div class="card" style="border-left:5px solid #6D28D9"><b>Your review</b><label for="fd">Findings</label><textarea id="fd" rows="3">'+esc(a.fd)+'</textarea><label for="rc">Recommendation for the authorised investigator</label><textarea id="rc" rows="2">'+esc(a.rc)+'</textarea><label for="dgr">Disagree with the priority? Give a reason (optional)</label><input id="dgr" placeholder="Example: Busy market agent, normal for this location"><label for="lr">Reason for escalating with limited evidence (needed if evidence is missing or a request is unanswered)</label><input id="lr"><div class="row"><button class="b" onclick="act(\'save\')">Save findings</button><button class="b" onclick="act(\'dg\')">Record disagreement</button><button class="b p" onclick="act(\'esc\')">Escalate for decision</button><button class="b" onclick="act(\'fa\')">Close as false alarm</button></div></div>';
+}else if(a.fd){s+='<div class="card"><b>Investigator findings</b><p>'+esc(a.fd)+'</p><b>Recommendation</b><p>'+esc(a.rc||'None')+'</p></div>'}
+if(ai&&a.status=='Escalated'){
+s+='<div class="card"><b>Authorised decision</b><div class="m">Only authorised investigators decide on a freeze, block, suspension or sanction. The system never does it. You cannot decide a case you escalated yourself.</div><label for="dc">Decision</label><select id="dc"><option value="">Choose a decision</option><option>No action</option><option>Freeze wallet</option><option>Block transaction</option><option>Suspend agent</option></select><label for="dr">Reason for the decision</label><textarea id="dr" rows="2"></textarea><div class="row"><button class="b p" onclick="act(\'dec\')">Record decision</button></div></div>';
+}else if(a.dec){s+='<div class="card"><b>Authorised decision</b><p>'+esc(a.dec)+'. Reason: '+esc(a.dr)+'</p></div>'}
+if(work&&a.status=='Decided'){
+s+='<div class="card"><b>Close the case</b><label for="oc">Outcome</label><select id="oc"><option value="">Choose an outcome</option><option>Confirmed fraud</option><option>False alarm</option></select><div class="row"><button class="b p" onclick="act(\'close\')">Close case</button></div></div>';
+}
+if(a.oc)s+='<div class="card"><b>Closed</b><p>Outcome: '+esc(a.oc)+'</p></div>';
+if(!work)s+='<div class="m">Your role can view this case only.</div>';
+if(S.role=='inv'&&a.status=='Escalated')s+='<div class="m">Waiting for an authorised investigator to decide.</div>';
+s+='<h3>Case history</h3><ul>'+a.hist.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+return s}
+function act(k){
+if(!need(['inv','ai'],'work on cases'))return;var a=cur(),h=function(t){a.hist.push(t)};
+var fd=val('fd'),rc=val('rc');
+if(k=='ev'){var t=val('evn');if(!t)return fail('Write the evidence note first.');a.ev.push({t:t,s:'investigator'});if(a.status=='New')a.status='In review';h('Evidence note added');lg('Added evidence note',a.id);return done('Evidence note added.')}
+if(k=='req'){var q=val('rq');if(!q)return fail('Write what you need from customer operations.');if(a.req&&!a.resp)return fail('A request is already open for this case.');a.req=q;a.resp='';if(a.status=='New')a.status='In review';h('Information request sent to customer operations');lg('Sent information request',a.id);return done('Request sent to customer operations.')}
+if(document.getElementById('fd')){a.fd=fd;a.rc=rc}
+if(k=='save'){if(!fd)return fail('Write your findings before saving.');if(a.status=='New')a.status='In review';h('Findings saved');lg('Saved findings',a.id);return done('Findings saved.')}
+if(k=='dg'){var r=val('dgr');if(!r)return fail('Give a reason for the disagreement.');a.dg=r;h('Investigator disagreed with priority');lg('Recorded disagreement with priority',a.id);return done('Disagreement recorded. It will show in the reports.')}
+if(k=='esc'){if(!fd)return fail('Write your findings before escalating.');if(!rc)return fail('Add a recommendation for the authorised investigator.');var lim=!a.ev.length||(a.req&&!a.resp);if(lim){var lr=val('lr');if(!lr)return fail('Evidence is limited. Add an evidence note, wait for customer operations, or give a reason for escalating now.');a.lim=lr}else a.lim='';a.status='Escalated';a.by=S.user;h('Escalated for an authorised decision'+(a.lim?' (limited evidence)':''));lg('Escalated case'+(a.lim?' with limited evidence':''),a.id);return done('Case escalated. An authorised investigator will decide.')}
+if(k=='fa'){if(!fd)return fail('Write your findings before closing.');a.status='Closed';a.oc='False alarm';h('Closed as false alarm. No enforcement action.');lg('Closed as false alarm',a.id);return done('Case closed as a false alarm.')}
+if(k=='dec'){if(!need(['ai'],'record a decision'))return;var d=val('dc'),r2=val('dr');if(a.by==S.user){lg('Blocked: tried to decide own escalated case',a.id);return fail('You escalated this case yourself. A different authorised investigator must decide it.')}if(!d)return fail('Choose a decision.');if(r2.length<5)return fail('Give a reason for the decision.');a.dec=d;a.dr=r2;a.status='Decided';h('Authorised decision recorded: '+d);lg('Recorded decision: '+d,a.id);return done('Decision recorded.')}
+if(k=='close'){var o=val('oc');if(!o)return fail('Choose an outcome before closing.');a.oc=o;a.status='Closed';h('Case closed: '+o);lg('Closed case: '+o,a.id);return done('Case closed.')}
+}
+function intake(){
+return '<button class="b" onclick="go(\'alerts\')">Back to queue</button><h2 style="margin-top:12px">New alert</h2><p class="m">This simulates an alert arriving from the transaction system. Incomplete or invalid alerts are rejected and recorded.</p><div class="err" id="ie" role="alert" style="display:none"></div><div class="card"><div class="g"><div><label for="nt">Type</label><select id="nt"><option>Customer</option><option>Agent</option></select></div><div><label for="nw">Wallet or agent reference</label><input id="nw" placeholder="W-4471 or A-0912"></div><div><label for="na">Amount (GHS)</label><input id="na" type="number" min="1"></div><div><label for="ng">Wallet age (days)</label><input id="ng" type="number" min="0"></div><div><label for="nu">Usual amount (GHS)</label><input id="nu" type="number" min="1"></div><div><label for="nb">Transactions in 5 min</label><input id="nb" type="number" min="0"></div><div><label for="nr">Region</label><select id="nr"><option value="">Choose region</option><option>Accra</option><option>Kumasi</option><option>Tamale</option><option>Takoradi</option><option>Cape Coast</option></select></div></div><div class="row"><button class="b p" onclick="addAlert()">Receive alert</button></div></div>'}
+function ierr(m){var e=$('#ie');if(e){e.textContent=m;e.style.display='block'}}
+function addAlert(){
+if(!need(['inv','ai'],'register alerts'))return;
+var t=val('nt'),w=val('nw').toUpperCase(),am=val('na'),ag=val('ng'),us=val('nu'),bu=val('nb'),rg=val('nr'),p=[];
+if(!/^[WA]-\d{3,6}$/.test(w))p.push('Reference must look like W-4471 or A-0912');
+else if((t=='Customer')!=(w.charAt(0)=='W'))p.push('Reference does not match the type (W for customers, A for agents)');
+if(!(Number(am)>0))p.push('Amount must be above zero');
+if(ag===''||!(Number(ag)>=0)||Number(ag)%1)p.push('Wallet age must be a whole number of days, 0 or more');
+if(!(Number(us)>0))p.push('Usual amount must be above zero');
+if(bu===''||!(Number(bu)>=0)||Number(bu)%1)p.push('Transactions in 5 minutes must be a whole number, 0 or more');
+if(!rg)p.push('Choose a region');
+if(!p.length&&S.alerts.some(function(a){return a.w==w&&a.amt==Number(am)&&a.status!='Closed'}))p.push('Possible duplicate: an open alert already exists for this wallet and amount');
+if(p.length){lg('Alert rejected: '+p.join('; '));return ierr('Alert rejected. '+p.join('. ')+'.')}
+var id='AL-'+String(S.alerts.length+1).padStart(4,'0');
+var n={id:id,type:t,w:w,age:Number(ag),amt:Number(am),burst:Number(bu),usual:Number(us),region:rg,status:'New',ev:[],fd:'',rc:'',dg:'',dec:'',dr:'',oc:'',req:'',resp:'',by:'',hist:['Alert received and registered']};
+if(S.outage){n.id='';S.held.push(n);lg('Alert held during outage (reference given after recovery)');S.sel=null;return done('System outage: the alert is held and will get a reference number after recovery. Follow the manual procedure meanwhile.')}S.alerts.push(n);lg('Alert received and registered',id);S.sel=null;
+done('Alert '+id+' registered with priority '+ev(n).top+'. It is now in the queue.')}
+function status(){
+return '<h2>System status</h2><div class="card"><b>Outage mode: '+(S.outage?'ON':'OFF')+'</b><p class="m">When on, new alerts are held and staff follow the written manual procedure. When it ends, held alerts are processed in order and logged.</p><div class="row"><button class="b'+(S.outage?' p':'')+'" onclick="toggleOutage()">'+(S.outage?'End outage and process held alerts':'Start simulated outage')+'</button></div><p class="m">Held alerts: <b>'+S.held.length+'</b></p></div><div class="card tw"><b>Alerts that failed to process</b><div class="row" style="margin:6px 0 10px"><button class="b" onclick="simFail()">Simulate a failed alert</button></div>'+
+(S.failed.length?'<table><tr><th>Ref</th><th>Time</th><th>Wallet</th><th>What went wrong</th><th>Status</th><th></th></tr>'+S.failed.map(function(f,i){return '<tr><td>'+f.fid+'</td><td>'+f.t+'</td><td>'+f.w+'</td><td>'+esc(f.why)+'</td><td>'+esc(f.st)+'</td><td>'+(f.st=='Failed'?'<button class="b" onclick="reproc('+i+')">Reprocess</button>':'')+'</td></tr>'}).join('')+'</table>':'<p class="m">None. A failed alert is never dropped silently. It appears here until someone deals with it.</p>')+'</div>'}
+function simFail(){
+if(!need(['sec'],'simulate failures'))return;
+var w='W-'+(8000+Math.floor(Math.random()*900)),fid='FAIL-'+String(S.failed.length+1).padStart(2,'0');
+S.failed.push({fid:fid,t:new Date().toLocaleTimeString(),w:w,why:'Usual amount missing in the data sent by the transaction system',st:'Failed',d:{type:'Customer',w:w,age:4,amt:4500+Math.floor(Math.random()*3000),burst:3,region:'Accra'}});
+lg('Alert failed to process: '+w,fid);done(fid+' flagged as failed. It is listed below and not lost.')}
+function reproc(i){
+if(!need(['sec'],'reprocess alerts'))return;
+var f=S.failed[i];if(!f||f.st!='Failed')return;
+if(S.outage)return fail('Cannot reprocess during an outage. End the outage first.');
+var d=f.d,id='AL-'+String(S.alerts.length+1).padStart(4,'0');
+S.alerts.push({id:id,type:d.type,w:d.w,age:d.age,amt:d.amt,burst:d.burst,usual:300,region:d.region,status:'New',ev:[],fd:'',rc:'',dg:'',dec:'',dr:'',oc:'',req:'',resp:'',by:'',hist:['Alert received after a failure ('+f.fid+'). Usual amount filled from the account record.']});
+f.st='Reprocessed as '+id;lg('Failed alert reprocessed',id);done(f.fid+' reprocessed as '+id+'. It is now in the queue.')}
+function toggleOutage(){
+if(!need(['sec'],'change outage mode'))return;
+if(!S.outage){S.outage=true;lg('Outage started (simulated)');return done('Outage mode is on. New alerts will be held.')}
+var n=S.held.length;
+S.held.forEach(function(x){x.id='AL-'+String(S.alerts.length+1).padStart(4,'0');S.alerts.push(x);lg('Held alert processed after recovery',x.id)});
+S.held=[];S.outage=false;lg('Outage ended. '+n+' held alert(s) processed');done('Outage ended. '+n+' held alert(s) processed and added to the queue.')}
+function sampleCard(){
+var pend=S.sam.filter(function(x){return !x.res});
+if(!pend.length)return '';
+return '<div class="card"><b>Sample check</b><p class="m">The Head of Fraud Operations picked these Low-priority alerts for a second look. Check that nothing suspicious was missed.</p>'+pend.map(function(x){var a=S.alerts.filter(function(y){return y.id==x.id})[0];return '<div style="margin-top:10px"><b>'+x.id+'</b> '+a.type+' '+a.w+', GHS '+a.amt.toLocaleString()+'<div class="row"><select id="sr-'+x.id+'"><option value="">Choose a result</option><option>Priority is right</option><option>Should have been higher</option></select></div><input id="sn-'+x.id+'" placeholder="Short note" style="margin-top:6px"><div class="row"><button class="b" onclick="sampleDone(\''+x.id+'\')">Record result</button></div></div>'}).join('')+'</div>'}
+function sampleDone(id){
+if(!need(['inv','ai'],'record sample checks'))return;
+var r=val('sr-'+id),n=val('sn-'+id),x=S.sam.filter(function(s){return s.id==id})[0];
+if(!r)return fail('Choose a result for the sample check.');
+if(!n)return fail('Add a short note for the sample check.');
+x.res=r;x.note=n;x.by=S.user;lg('Sample check recorded: '+r,id);done('Sample check for '+id+' recorded.')}
+function drawSample(){
+if(!need(['head'],'draw a sample'))return;
+var pool=S.alerts.filter(function(a){return ev(a).top=='Low'&&a.status!='Closed'&&!S.sam.some(function(x){return x.id==a.id})});
+if(!pool.length)return fail('No Low-priority alerts left to sample.');
+pool.sort(function(){return Math.random()-.5});
+var pick=pool.slice(0,2);
+pick.forEach(function(a){S.sam.push({id:a.id,res:'',note:'',by:'',t:new Date().toLocaleString()})});
+lg('Sample drawn: '+pick.map(function(a){return a.id}).join(', '));done(pick.length+' Low-priority alert(s) sent to investigators for a sample check.')}
+function reports(){
+var by={};
+S.alerts.forEach(function(a){var p=ev(a).top;by[a.type]=by[a.type]||{High:0,Medium:0,Low:0,n:0};by[a.type][p]++;by[a.type].n++});
+var missed=S.sam.filter(function(x){return x.res=='Should have been higher'}).length;
+return reports0()+'<h3>Alerts by customer type and agent group (fairness check)</h3><div class="card tw"><table><tr><th>Group</th><th>Total</th><th>High</th><th>Medium</th><th>Low</th><th>Share High</th></tr>'+Object.keys(by).sort().map(function(k){var b=by[k];return '<tr><td>'+k+'</td><td>'+b.n+'</td><td>'+b.High+'</td><td>'+b.Medium+'</td><td>'+b.Low+'</td><td>'+Math.round(100*b.High/b.n)+'%</td></tr>'}).join('')+'</table><p class="m">A large gap between groups must be explained or corrected.</p></div><h3>Sample checks of Low-priority alerts</h3><div class="card tw">'+(S.role=='head'?'<div class="row" style="margin:0 0 10px"><button class="b" onclick="drawSample()">Draw a sample</button></div>':'')+(S.sam.length?'<table><tr><th>Alert</th><th>Drawn</th><th>Result</th><th>Note</th><th>Checked by</th></tr>'+S.sam.map(function(x){return '<tr><td>'+x.id+'</td><td>'+esc(x.t)+'</td><td>'+(x.res?esc(x.res):'Waiting for an investigator')+'</td><td>'+esc(x.note)+'</td><td>'+esc(x.by)+'</td></tr>'}).join('')+'</table>':'<p class="m">No samples drawn yet.</p>')+(missed?'<p class="m"><b>'+missed+' sample(s) found a priority that should have been higher. Review the rules.</b></p>':'')+'</div>'}
+function tiles(){
+var o=S.alerts.filter(function(a){return a.status!='Closed'}),c={High:0,Medium:0,Low:0};
+o.forEach(function(a){c[ev(a).top]++});
+var w=S.alerts.filter(function(a){return a.status=='Escalated'}).length;
+return '<div class="tiles"><div class="tile" style="--c:#1F3A5F"><b>'+o.length+'</b><span>Open alerts</span></div><div class="tile" style="--c:#B91C1C"><b>'+c.High+'</b><span>High priority</span></div><div class="tile" style="--c:#B45309"><b>'+c.Medium+'</b><span>Medium priority</span></div><div class="tile" style="--c:#047857"><b>'+c.Low+'</b><span>Low priority</span></div><div class="tile" style="--c:#6D28D9"><b>'+w+'</b><span>Waiting for decision</span></div></div>'}
+function info(){
+var L=S.alerts.filter(function(a){return a.req});
+return '<h2>Information requests</h2><p class="m">You see only what you need to answer. Alert priority, findings and decisions are not shown to your role.</p>'+
+(L.length?L.map(function(a){return '<div class="card"><b>'+a.id+'</b> <span class="m">'+a.type+' '+a.w+'</span><p>Request: '+esc(a.req)+'</p>'+(a.resp?'<p class="m">Your response: '+esc(a.resp)+'</p>':'<label for="rs-'+a.id+'">Your response</label><textarea id="rs-'+a.id+'" rows="2"></textarea><div class="row"><button class="b p" onclick="respond(\''+a.id+'\')">Send response</button></div>')+'</div>'}).join(''):'<div class="card">No requests yet. When an investigator asks for information, it will appear here.</div>')}
+function respond(id){
+if(!need(['cus'],'answer information requests'))return;var a=S.alerts.filter(function(x){return x.id==id})[0],t=val('rs-'+id);
+if(!t)return fail('Write a response before sending.');
+a.resp=t;a.hist.push('Customer operations responded');lg('Responded to information request',id);done('Response sent to the investigator.')}
+function rules(){
+var r=S.rules,ed=S.role=='head';
+function f(id,l,v){return '<label for="'+id+'">'+l+'</label><input id="'+id+'" type="number" min="1" value="'+v+'"'+(ed?'':' disabled')+'>'}
+return '<h2>Priority rules</h2><div class="note">Sample rule limits. G-MOMO would confirm the real values.</div><div class="card"><p><b>R1 (High):</b> wallet younger than the days below and amount at or above the amount below.</p><p><b>R2 (High):</b> transactions in 5 minutes at or above the number below.</p><p><b>R3 (Medium):</b> amount at least this many times the usual amount.</p><p><b>R4 (Low):</b> no rule matched.</p>'+
+f('r1','R1 wallet age limit (days)',r.newDays)+f('r2','R1 large amount (GHS)',r.bigAmt)+f('r3','R2 burst size (transactions)',r.burst)+f('r4','R3 multiple of usual amount',r.mult)+
+(ed?'<label for="rr">Reason for this change (required)</label><input id="rr"><div class="row"><button class="b p" onclick="saveRules()">Save rule changes</button></div>':'<p class="m">Only the Head of Fraud Operations can change rules. You can view them.</p>')+'</div><h3>Rule change history</h3><div class="card tw">'+(S.rch.length?'<table><tr><th>When</th><th>Who</th><th>Old limits</th><th>New limits</th><th>Reason</th></tr>'+S.rch.map(function(x){return '<tr><td>'+esc(x.t)+'</td><td>'+esc(x.who)+'</td><td>'+x.o+'</td><td>'+x.n+'</td><td>'+esc(x.why)+'</td></tr>'}).join('')+'</table><p class="m">Limits are in this order: wallet age, large amount, burst size, multiple of usual.</p>':'<p class="m">No changes yet.</p>')+'</div>'}
+function saveRules(){
+if(!need(['head'],'change rules'))return;var v=['r1','r2','r3','r4'].map(function(i){return Number(val(i))});
+if(v.some(function(n){return !(n>0)}))return fail('Every limit must be a number above zero.');
+var why=val('rr'),o=S.rules,oldv=[o.newDays,o.bigAmt,o.burst,o.mult].join(' / ');if(!why)return fail('Give a reason for the rule change.');if(oldv==v.join(' / '))return fail('No limit was changed.');S.rules={newDays:v[0],bigAmt:v[1],burst:v[2],mult:v[3]};S.rch.unshift({t:new Date().toLocaleString(),who:S.user,o:oldv,n:v.join(' / '),why:why});lg('Changed rule limits from '+oldv+' to '+v.join(' / ')+'. Reason: '+why);done('Rules saved. The queue now uses the new limits. The change is in the audit log.')}
+function reports0(){
+var cl=S.alerts.filter(function(a){return a.status=='Closed'}),fa=cl.filter(function(a){return a.oc=='False alarm'}).length;
+var dg=S.alerts.filter(function(a){return a.dg}).length,regs={};
+S.alerts.forEach(function(a){var k=a.region,p=ev(a).top;regs[k]=regs[k]||{High:0,Medium:0,Low:0};regs[k][p]++});
+return '<h2>Reports</h2><div class="g card"><div><span>Total alerts</span><b>'+S.alerts.length+'</b></div><div><span>Closed cases</span><b>'+cl.length+'</b></div><div><span>False alarm rate (closed)</span><b>'+(cl.length?Math.round(100*fa/cl.length)+'%':'No closed cases yet')+'</b></div><div><span>Priority disagreements</span><b>'+dg+'</b></div></div><h3>Alerts by region and priority (fairness check)</h3><div class="card tw"><table><tr><th>Region</th><th>High</th><th>Medium</th><th>Low</th></tr>'+Object.keys(regs).sort().map(function(k){return '<tr><td>'+k+'</td><td>'+regs[k].High+'</td><td>'+regs[k].Medium+'</td><td>'+regs[k].Low+'</td></tr>'}).join('')+'</table></div>'}
+function audit(){
+return '<h2>Audit log</h2><p class="m">Every important action is recorded with the time, the person, the role and the case. Failed logins and blocked actions are included.</p><div class="card tw"><table><tr><th>Time</th><th>Who</th><th>Action</th><th>Case</th></tr>'+
+(S.log.length?S.log.slice().reverse().map(function(x){return '<tr><td>'+x.t+'</td><td>'+esc(x.r)+'</td><td>'+esc(x.a)+'</td><td>'+x.ref+'</td></tr>'}).join(''):'<tr><td colspan="4">No actions yet.</td></tr>')+'</table></div>'}
+function users(){
+return '<h2>Users</h2><p class="m">You manage accounts and roles. You cannot see alerts or cases.</p><div class="card tw"><table><tr><th>Username</th><th>Role</th><th>Status</th><th></th></tr>'+
+S.users.map(function(x,i){return '<tr><td>'+x.u+'</td><td>'+ROLES[x.role]+'</td><td>'+(x.on?'Active':'Switched off')+'</td><td><button class="b" onclick="toggle('+i+')">'+(x.on?'Switch off':'Switch on')+'</button></td></tr>'}).join('')+'</table></div>'}
+function toggle(i){
+if(!need(['adm'],'manage accounts'))return;var x=S.users[i];
+if(x.u==S.user)return fail('You cannot switch off your own account.');
+x.on=!x.on;x.f=0;lg((x.on?'Switched on':'Switched off')+' account '+x.u);done('Account '+x.u+' is now '+(x.on?'active':'switched off')+'.')}
+render();
+</script>
+</body>
+</html>
